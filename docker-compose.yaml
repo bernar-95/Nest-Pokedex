@@ -1,0 +1,15 @@
+# este documento se encarga de levantar un contenedor con mongoDB, el cual se conecta a la aplicacion nestJS para guardar los datos de los pokemones
+
+
+version: '3' # version del formato de docker-compose, no es la version de mongoDB
+services:
+  db:
+    image: mongo:5 # imagen de la bd
+    restart: always # reinicia el contenedor si se cae
+    ports:
+      - 27027:27017 # mapea el puerto local con la db
+    environment: # variables de entorno para configurar la base de datos
+      Mongodb_database: 'nest-pokemon' # nombre de la base de datos
+    volumes: # mapea el volumen local con el contenedor para persistir los datos
+      - ./mongo:/data/db
+    
